@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>有伴 · Android 下载</title>
+    <style>
+      :root {
+        --orange: #ff5a2b; --green: #5e9e33; --title: #4a3625; --sec: #8c8377;
+        --line: #ece0d2; --page: #fbf4ec; --card: #fff;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; }
+      body {
+        font-family: 'PingFang SC', 'HarmonyOS Sans', -apple-system, sans-serif;
+        background: linear-gradient(180deg, #fff2e4, var(--page));
+        color: var(--title); min-height: 100vh; padding: 32px 20px 48px;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      .brand { text-align: center; margin-bottom: 8px; }
+      .logo { font-size: 52px; font-weight: 800; color: var(--orange); letter-spacing: 3px; }
+      .slogan { color: var(--sec); font-size: 16px; margin-top: 8px; }
+      .intro { color: var(--sec); font-size: 15px; text-align: center; max-width: 420px; line-height: 1.7; margin: 14px 0 24px; }
+      .card {
+        width: 100%; max-width: 440px; background: var(--card); border-radius: 22px;
+        padding: 24px; box-shadow: 0 12px 44px rgba(120, 80, 40, 0.12);
+      }
+      .beta { display: inline-block; background: #fff2e4; color: var(--orange); font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+      .meta { margin: 16px 0 6px; }
+      .row { display: flex; justify-content: space-between; padding: 10px 2px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+      .row:last-of-type { border-bottom: none; }
+      .row .k { color: var(--sec); } .row .v { font-weight: 600; }
+      .dl {
+        display: block; width: 100%; text-align: center; margin-top: 20px;
+        height: 56px; line-height: 56px; border-radius: 28px; background: var(--orange);
+        color: #fff; font-size: 19px; font-weight: 700; text-decoration: none;
+      }
+      .dl.disabled { background: #ccc; pointer-events: none; }
+      .rel { display: block; text-align: center; margin-top: 14px; color: var(--green); font-size: 15px; text-decoration: none; font-weight: 600; }
+      .tips { max-width: 440px; margin-top: 22px; color: var(--sec); font-size: 13px; line-height: 1.8; }
+      .tips b { color: var(--title); }
+      .loading { color: var(--sec); text-align: center; padding: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <div class="logo">有伴</div>
+      <div class="slogan">有伴在，儿女更安心</div>
+    </div>
+    <p class="intro">面向老年人的生活服务平台。子女为异地父母就近预约陪诊、近邻守护、生活照料等上门服务。安装后可直接浏览服务，需要下单时再登录。</p>
+
+    <div class="card">
+      <span class="beta">当前为测试版本 · Debug</span>
+      <div class="meta" id="meta"><div class="loading">正在获取最新版本…</div></div>
+      <a class="dl disabled" id="dlBtn" href="#">下载 Android APK</a>
+      <a class="rel" id="relLink" href="https://github.com/jack3huang/youban-downloads/releases" target="_blank" rel="noopener">前往 GitHub Release 页面 ›</a>
+    </div>
+
+    <div class="tips">
+      <b>Android 安装提示</b><br />
+      1. 点击上方按钮下载 APK 到手机。<br />
+      2. 打开下载的文件进行安装；若系统提示“未知来源/未知应用”，请在弹窗中允许安装。<br />
+      3. 首次打开可直接浏览服务；下单、订单、消息、我的等功能需用手机号验证码登录。<br />
+      4. 本页为测试版本，仅用于体验，功能与数据可能随时调整。
+    </div>
+
+    <script>
+      var REPO = 'jack3huang/youban-downloads';
+      function fmtSize(bytes) {
+        if (!bytes) return '-';
+        var mb = bytes / 1024 / 1024;
+        return mb.toFixed(1) + ' MB';
+      }
+      function fmtDate(iso) {
+        if (!iso) return '-';
+        var d = new Date(iso);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      // 始终读取"最新" Release，不写死版本号
+      fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw new Error('no release'); return r.json(); })
+        .then(function (rel) {
+          var apk = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+          document.getElementById('meta').innerHTML =
+            '<div class="row"><span class="k">最新版本</span><span class="v">' + (rel.tag_name || '-') + '</span></div>' +
+            '<div class="row"><span class="k">APK 文件</span><span class="v">' + (apk ? apk.name : '-') + '</span></div>' +
+            '<div class="row"><span class="k">文件大小</span><span class="v">' + (apk ? fmtSize(apk.size) : '-') + '</span></div>' +
+            '<div class="row"><span class="k">发布日期</span><span class="v">' + fmtDate(rel.published_at) + '</span></div>';
+          var btn = document.getElementById('dlBtn');
+          if (apk) { btn.href = apk.browser_download_url; btn.classList.remove('disabled'); }
+          else { btn.textContent = '暂无可下载 APK'; }
+          document.getElementById('relLink').href = rel.html_url || ('https://github.com/' + REPO + '/releases');
+        })
+        .catch(function () {
+          document.getElementById('meta').innerHTML = '<div class="loading">暂无发布版本，请稍后再来，或前往 Release 页面查看。</div>';
+        });
+    </script>
+  </body>
+</html>
