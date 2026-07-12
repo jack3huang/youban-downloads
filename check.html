@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>有伴 · 线上测试台</title>
+    <style>
+      :root {
+        --orange: #ff5a2b; --green: #5e9e33; --green-soft: #eff7e7; --title: #4a3625;
+        --sec: #8c8377; --line: #f1e8dd; --page: #fbf4ec; --card: #fff; --danger: #e5453d;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'PingFang SC', 'HarmonyOS Sans', -apple-system, sans-serif;
+        background: linear-gradient(180deg, #fff6ec, var(--page)); color: var(--title); min-height: 100vh; }
+      .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+      header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+      .logo { font-size: 32px; font-weight: 800; color: var(--orange); }
+      .slogan { color: var(--sec); }
+      .hint { color: var(--sec); font-size: 14px; margin: 8px 0 24px; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: 0 8px 32px rgba(120,80,40,.08);
+        text-decoration: none; color: inherit; display: block; border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+      .card:hover { transform: translateY(-3px); border-color: var(--green); }
+      .card h3 { margin: 0; font-size: 20px; }
+      .card .url { color: var(--sec); font-size: 13px; margin-top: 6px; font-family: monospace; word-break: break-all; }
+      .card .desc { color: var(--sec); font-size: 14px; margin-top: 10px; line-height: 1.5; }
+      .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+      .tag.user { background: #fff2e4; color: var(--orange); }
+      .tag.worker { background: var(--green-soft); color: var(--green); }
+      .tag.admin { background: #eef; color: #4a5; }
+      .tag.api { background: #f4efe8; color: var(--sec); }
+      section { margin-top: 34px; }
+      section h2 { font-size: 18px; }
+      table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(120,80,40,.06); }
+      th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+      th { background: var(--green-soft); color: var(--green); font-weight: 600; }
+      tr:last-child td { border-bottom: none; }
+      code { background: #f4efe8; padding: 2px 7px; border-radius: 6px; font-size: 13px; }
+      .tip { background: #fff8ee; border: 1px solid #ffe3c2; border-radius: 12px; padding: 14px 18px; font-size: 14px; color: #8a6d3b; margin-top: 14px; line-height: 1.7; }
+      .overflow { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header><span class="logo">有伴</span><span class="slogan">线上测试台 · 电脑端各端独立入口</span></header>
+      <p class="hint">
+        每个入口是<b>独立的 URL</b>，点击在<b>新标签页</b>打开，互不串页。<br />
+        电脑端登录和手机端一样用<b>「手机号 + 验证码」</b>：点「获取验证码」会自动回填（当前为 mock 短信），无需真手机即可走通全流程。
+      </p>
+
+      <div class="grid">
+        <a class="card" href="https://youban.aifellow.top/user/" target="_blank" rel="noopener">
+          <h3>家属端<span class="tag user">用户</span></h3>
+          <div class="url">https://youban.aifellow.top/user/</div>
+          <div class="desc">首页可免登录浏览；下单/订单/我的等需登录（手机号+验证码，验证码自动回填）。</div>
+        </a>
+        <a class="card" href="https://youban.aifellow.top/worker-entry.html" target="_blank" rel="noopener">
+          <h3>服务人员入口<span class="tag worker">服务人员</span></h3>
+          <div class="url">https://youban.aifellow.top/worker-entry.html</div>
+          <div class="desc">服务人员登录 / 申请入驻。登录用手机号+验证码；通过审核后进入工作台。</div>
+        </a>
+        <a class="card" href="https://youban.aifellow.top/worker/" target="_blank" rel="noopener">
+          <h3>服务人员工作台<span class="tag worker">服务人员</span></h3>
+          <div class="url">https://youban.aifellow.top/worker/</div>
+          <div class="desc">已登录服务人员的接单/打卡/钱包页。未登录会跳到工作台自带登录页。</div>
+        </a>
+        <a class="card" href="https://youban.aifellow.top/" target="_blank" rel="noopener">
+          <h3>管理后台<span class="tag admin">管理员</span></h3>
+          <div class="url">https://youban.aifellow.top/</div>
+          <div class="desc">运营后台，<b>用户名 + 密码</b>登录（唯一用账号密码的端）。派单/审核/CMS/财务。</div>
+        </a>
+        <a class="card" href="https://youban.aifellow.top/docs" target="_blank" rel="noopener">
+          <h3>后端 API · Swagger<span class="tag api">接口</span></h3>
+          <div class="url">https://youban.aifellow.top/docs</div>
+          <div class="desc">全部接口文档，可在线调试。健康检查：/healthz。App 与网页都连这套 API。</div>
+        </a>
+      </div>
+
+      <section>
+        <h2>测试账号（seed 已注入线上库）</h2>
+        <div class="overflow">
+          <table>
+            <tr><th>类型</th><th>入口</th><th>账号 / 手机号</th><th>登录方式</th><th>城市</th></tr>
+            <tr><td>管理员·超管</td><td>管理后台 /</td><td><code>admin</code> / <code>admin123</code></td><td>用户名+密码</td><td>—</td></tr>
+            <tr><td>管理员·运营/财务/客服</td><td>管理后台 /</td><td><code>ops/ops123</code>·<code>finance/finance123</code>·<code>cs/cs123</code></td><td>用户名+密码</td><td>—</td></tr>
+            <tr><td>家属（下单方）</td><td>/user/</td><td><code>13800000001</code> ~ <code>04</code></td><td>手机号+验证码（自动回填）</td><td>杭州/北京/上海/成都</td></tr>
+            <tr><td>服务人员（在职）</td><td>/worker-entry.html</td><td><code>13700000001</code> ~ <code>05</code>（赵服工=<code>13700000002</code>）</td><td>手机号+验证码（自动回填）</td><td>杭州/北京/上海/成都</td></tr>
+            <tr><td>服务人员（待审核）</td><td>/worker-entry.html</td><td><code>13700000006</code></td><td>手机号+验证码</td><td>杭州（演示后台审核）</td></tr>
+          </table>
+        </div>
+        <div class="tip">
+          💡 电脑端测数据闭环建议：<b>家属端和服务人员端用不同浏览器（或一个正常窗口 + 一个无痕窗口）分别登录</b>，
+          因为两端同源共享本地存储；分开开就互不干扰。<br />
+          闭环：家属端下单 → 管理后台派单给服务人员 → 服务人员端到达/完成打卡 → 家属端确认 → 完成。
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
